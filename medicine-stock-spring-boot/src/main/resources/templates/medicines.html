@@ -29,7 +29,7 @@
 			<!-- Data Table -->
 			<div class="table-responsive">
 				<table
-					class="table table-hover align-middle border border-secondary-subtle">
+					class="table table-striped table-hover align-middle border border-secondary-subtle">
 					<thead class="table-light">
 						<tr>
 							<th scope="col">Code</th>
@@ -49,6 +49,19 @@
 							<td class="text-secondary" th:text="${med.producer}">Bayer
 								AG</td>
 							<td class="text-secondary" th:text="${med.category}">Analgesic</td>
+							<td class="text-end" th:text="${med.stockQuantity}">150</td>
+							<td class="text-end fw-semibold" th:text="${#numbers.formatDecimal(med.price, 1, 2) + ' €'}">3.50€</td>
+							<td class="text-center"><a
+								th:href="@{/medicines/medicine(id=${med.id})}"
+								class="btn btn-sm btn-outline-dark">View Details</a></td>
+						</tr>
+						<!-- Sample rows for design purposes -->
+						<tr th:remove="all" class="odd">
+							<td class="fw-bold text-dark" th:text="${med.id}">MED-002</td>
+							<td th:text="${med.name}">Amoxiciline</td>
+							<td class="text-secondary" th:text="${med.producer}">Pfizer
+								AG</td>
+							<td class="text-secondary" th:text="${med.category}">Antibiotic</td>
 							<td class="text-end" th:text="${med.stockQuantity}">150</td>
 							<td class="text-end fw-semibold" th:text="${#numbers.formatDecimal(med.price, 1, 2) + ' €'}">3.50€</td>
 							<td class="text-center"><a
